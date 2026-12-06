@@ -4,99 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ports · what's on :3000?</title>
-  <meta name="description" content="ports is a live departure board for your machine: every listening port, the project and process behind it, and one key to open or stop it.">
-  <meta name="theme-color" content="#0B0B0A">
+  <meta name="description" content="ports is a calm, live view of every listening port on your machine: which project and process own it, and one key to open or stop it.">
+  <meta name="theme-color" content="#F1F1EE">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://ports.srlgpta.xyz/">
   <meta property="og:title" content="ports · what's on :3000?">
-  <meta property="og:description" content="A live departure board for your machine's ports.">
+  <meta property="og:description" content="65,535 ports. A calm, live view of the few that are listening.">
   <meta property="og:url" content="https://ports.srlgpta.xyz/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ports.srlgpta.xyz/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <div class="page">
     <header class="top">
-      <a class="mark" href="/" aria-label="ports home"><span class="sign" aria-hidden="true">P</span>ports</a>
+      <a class="mark" href="/" aria-label="ports home">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>ports
+      </a>
       <nav>
-        <a href="#ticket">install</a>
-        <a href="#guide">guide</a>
+        <a href="#knows">knows</a>
+        <a href="#install">install</a>
         <a href="https://github.com/saral-gupta7/ports" target="_blank" rel="noreferrer">source</a>
       </nav>
     </header>
 
     <main>
       <section class="hero">
-        <p class="kicker">a live departure board for your machine</p>
-        <h1>What's on <span class="flapword" aria-label=":3000">:3000</span>?</h1>
-        <p class="lead">Every listening port, the project and process behind it, and how long it's been running. Open it in a browser or stop it with one key. Nothing to configure.</p>
+        <p class="kicker">a live view of your ports</p>
+        <h1>What's on<br><em>:3000?</em></h1>
+        <p class="lead">Every listening port on your machine, the project and process behind it, and how long it's been up. Open it, or stop it, with one key. Nothing to configure.</p>
       </section>
 
-      <section class="station" aria-label="An animated departure board of ports">
-        <div class="board" id="board" aria-hidden="true">
-          <div class="board-head">
-            <span class="board-title"><span class="sign sm">P</span>ports <em>departures</em></span>
-            <span class="clock" id="clock">21:42</span>
-          </div>
-          <div class="board-cols"><span class="c-port">port</span><span class="c-what">service</span><span class="c-proj">project</span><span class="c-status">status</span></div>
-          <div class="rows" id="rows"></div>
+      <figure class="space" id="space">
+        <div class="axis-top" aria-hidden="true"><span>0</span><span>each dot is two ports · each row is 512</span><span>65,535</span></div>
+        <div class="field" id="field" role="img" aria-label="All 65,535 ports as a field of dots; the listening ones are lit">
+          <canvas id="canvas"></canvas>
+          <span class="band band-known" style="--r:0"><b>0–1023</b> well-known</span>
+          <span class="band band-reg" style="--r:96"><b>1024–49151</b> registered · your dev servers live up there ↑</span>
+          <span class="band band-eph" style="--r:96"><b>49152–65535</b> ephemeral · borrowed by the OS</span>
+          <span class="hair hx" id="hx" aria-hidden="true"></span>
+          <span class="hair hy" id="hy" aria-hidden="true"></span>
+          <span class="tag" id="tag" aria-hidden="true">:3000</span>
         </div>
-        <p class="announce" aria-live="polite"><span class="chime" aria-hidden="true">♪</span><span id="announce">The 3000 for opencabinet is running on time.</span></p>
-      </section>
+        <figcaption>
+          <p class="readout" id="readout" aria-live="polite"><span class="r-dot"></span><b id="r-port">:3000</b> <span id="r-kind">Next.js</span> <span class="r-dim" id="r-rest">opencabinet · pid 48211 · up 2h · local only</span></p>
+          <p class="stat"><span>65,535 ports</span><span><b id="s-live">11</b> listening</span><span><b>2</b> on the network</span><code class="ran"><span class="ps">$</span> ports</code></p>
+        </figcaption>
+      </figure>
 
-      <section class="ticket-wrap" id="ticket">
-        <div class="ticket">
-          <div class="ticket-main">
-            <p class="ticket-kicker">single · any platform</p>
-            <code id="cmd">curl -fsSL https://ports.srlgpta.xyz/install.sh | sh</code>
-            <p class="ticket-note">or <code>go install github.com/saral-gupta7/ports/cmd/ports@latest</code></p>
-          </div>
-          <div class="ticket-stub">
-            <span>admit</span><b>one</b><button class="copy" id="copy">copy</button>
-          </div>
+      <section class="install" id="install">
+        <p class="label">install</p>
+        <div class="line">
+          <code id="cmd">curl -fsSL https://ports.srlgpta.xyz/install.sh | sh</code>
+          <button class="copy" id="copy">copy</button>
         </div>
-        <p class="ticket-fine">One binary. No luggage. macOS, Linux and Windows.</p>
+        <p class="aside">or <code>go install github.com/saral-gupta7/ports/cmd/ports@latest</code> · one binary, no dependencies · macOS, Linux, Windows</p>
       </section>
 
-      <section class="guide" id="guide" aria-labelledby="guide-title">
-        <h2 id="guide-title">How to read the board</h2>
-        <div class="legend">
-          <div><span class="pill live">live</span><p>Something you started, running fine. Named after its project's git repo, with the framework recognised: Next.js, Vite, Astro, Django, Rails, <code>go run</code>…</p></div>
-          <div><span class="pill net">network</span><p>Reachable from other machines, not just yours. Usually fine, worth knowing. AirPlay Receiver on :5000 is the classic.</p></div>
-          <div><span class="pill new">arriving</span><p>Started in the last few seconds. The board refreshes every two, quietly.</p></div>
+      <section class="knows" id="knows" aria-labelledby="knows-title">
+        <p class="label" id="knows-title">knows what it's looking at</p>
+        <div class="spec">
+          <dl>
+            <dt>your projects</dt>
+            <dd><span>Next.js</span><span>Vite</span><span>Astro</span><span>Nuxt</span><span>SvelteKit</span><span>Remix</span><span>Django</span><span>FastAPI</span><span>Flask</span><span>Rails</span><span>go run</span><span>Node</span><span>Bun</span><span>Deno</span></dd>
+          </dl>
+          <dl>
+            <dt>services</dt>
+            <dd><span>PostgreSQL</span><span>MySQL</span><span>Redis</span><span>MongoDB</span><span>Docker</span><span>OrbStack</span><span>Ollama</span><span>nginx</span><span>Caddy</span></dd>
+          </dl>
+          <dl>
+            <dt>the usual surprises</dt>
+            <dd><span>AirPlay Receiver on :5000 and :7000</span><span>Handoff</span><span>AirDrop</span><span>printing</span></dd>
+          </dl>
         </div>
-        <ul class="keys">
-          <li><kbd>enter</kbd> open it in the browser</li>
-          <li><kbd>x</kbd> stop it, after asking</li>
-          <li><kbd>K</kbd> force-stop it</li>
-          <li><kbd>c</kbd> copy its URL</li>
-          <li><kbd>/</kbd> filter</li>
-          <li><kbd>q</kbd> leave the station</li>
-        </ul>
+        <p class="spec-note">Projects are named after their git repo, so <code>~/code/opencabinet/web</code> reads as <code>opencabinet</code>.</p>
       </section>
 
-      <section class="timetable" aria-labelledby="tt-title">
-        <h2 id="tt-title">Timetable</h2>
-        <table>
-          <tbody>
-            <tr><td><code>ports</code></td><td>the live board</td></tr>
-            <tr><td><code>ports 3000</code></td><td>who's on 3000, or "3000 is free"</td></tr>
-            <tr><td><code>ports kill 3000</code></td><td>stop it; <code>--force</code> if it won't go</td></tr>
-            <tr><td><code>ports open 5173</code></td><td>open it in the browser</td></tr>
-            <tr><td><code>ports list --json</code></td><td>for scripts</td></tr>
-          </tbody>
-        </table>
+      <section class="notes">
+        <div><h3>Live, quietly</h3><p>Refreshes every two seconds. Newcomers get a <code>+</code>; anything reachable from the network is lit.</p></div>
+        <div><h3>One key to stop</h3><p><kbd>enter</kbd> opens it, <kbd>x</kbd> stops it after asking, <kbd>K</kbd> if it won't go.</p></div>
+        <div><h3>Scripts, too</h3><p><code>ports 3000</code>, <code>ports kill 3000</code>, and <code>ports list --json</code>.</p></div>
       </section>
     </main>
 
     <footer class="foot">
       <span>made by <a href="https://srlgpta.xyz" target="_blank" rel="noreferrer">saral</a> · MIT</span>
-      <span>connecting services: <a href="https://cue.srlgpta.xyz">cue</a> · <a href="https://pixel.srlgpta.xyz">pixel</a></span>
+      <span>a small family: <a href="https://cue.srlgpta.xyz">cue</a> for video · <a href="https://pixel.srlgpta.xyz">pixel</a> for images</span>
     </footer>
   </div>
   <script src="/app.js" defer></script>
