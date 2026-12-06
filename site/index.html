@@ -58,11 +58,17 @@
 
       <section class="install" id="install">
         <p class="label">install</p>
+        <div class="ways" role="tablist" aria-label="Install method">
+          <button role="tab" aria-selected="true" data-cmd="curl -fsSL https://ports.srlgpta.xyz/install.sh | sh">script</button>
+          <button role="tab" aria-selected="false" data-cmd="go install github.com/saral-gupta7/ports/cmd/ports@latest">go install</button>
+          <a href="https://github.com/saral-gupta7/ports/releases/latest" target="_blank" rel="noreferrer">binaries ↗</a>
+        </div>
         <div class="line">
+          <span class="ps" aria-hidden="true">$</span>
           <code id="cmd">curl -fsSL https://ports.srlgpta.xyz/install.sh | sh</code>
           <button class="copy" id="copy">copy</button>
         </div>
-        <p class="aside">or <code>go install github.com/saral-gupta7/ports/cmd/ports@latest</code> · one binary, no dependencies · macOS, Linux, Windows</p>
+        <p class="aside">One binary, no dependencies. macOS, Linux and Windows.</p>
       </section>
 
       <section class="knows" id="knows" aria-labelledby="knows-title">
