@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ports · what's on :3000?</title>
+  <meta name="description" content="ports is a calm, live view of every listening port on your machine: which project and process own it, and a key to open or stop it.">
+  <meta name="theme-color" content="#091214">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ports.srlgpta.xyz/">
+  <meta property="og:title" content="ports · what's on :3000?">
+  <meta property="og:description" content="A calm, live view of every listening port on your machine.">
+  <meta property="og:url" content="https://ports.srlgpta.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ports.srlgpta.xyz/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="/" aria-label="ports home"><span class="beacon" aria-hidden="true"></span>ports</a>
+      <nav>
+        <a href="#install">install</a>
+        <a href="#keys">keys</a>
+        <a href="https://github.com/saral-gupta7/ports" target="_blank" rel="noreferrer">source</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker">a live view of your ports</p>
+        <h1>What's on <em>:3000?</em></h1>
+        <p class="lead">Every listening port on your machine, the project and process behind it, and how long it's been there. Open it, or stop it, with one key. Nothing to configure.</p>
+      </section>
+
+      <figure class="sonar" aria-label="A sonar sweep finding ports on localhost">
+        <div class="scope" id="scope" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring r4"></span>
+          <span class="axis ax-h"></span><span class="axis ax-v"></span>
+          <span class="sweep"></span>
+          <span class="home"><i></i>localhost</span>
+        </div>
+      </figure>
+
+      <section class="install" id="install">
+        <p class="label">install</p>
+        <div class="line">
+          <span class="ps" aria-hidden="true">$</span>
+          <code id="cmd">curl -fsSL https://ports.srlgpta.xyz/install.sh | sh</code>
+          <button class="copy" id="copy">copy</button>
+        </div>
+        <p class="aside">or <code>go install github.com/saral-gupta7/ports/cmd/ports@latest</code> · one binary, nothing else needed · then run <code>ports</code></p>
+      </section>
+
+      <section class="board" aria-labelledby="board-title">
+        <p class="label" id="board-title">the list, live</p>
+        <div class="tui" aria-hidden="true">
+          <div class="tui-head"><span><i class="beacon"></i>ports</span><span class="dim"><span id="count">6</span> listening · live</span></div>
+          <div class="cols"><span>port</span><span>what</span><span>project</span><span class="r">up</span><span>reach</span></div>
+          <p class="grp">your projects</p>
+          <div class="row sel"><span>:3000</span><span>Next.js</span><span>opencabinet</span><span class="r">2h</span><span class="dim">local only</span></div>
+          <div class="row new" id="newrow"><span>:5173</span><span>Vite</span><span>vidlet-site</span><span class="r">3s</span><span class="dim">local only</span></div>
+          <div class="row"><span>:8080</span><span>go run</span><span>gyoretsu</span><span class="r">41m</span><span class="dim">local only</span></div>
+          <p class="grp">services</p>
+          <div class="row"><span>:5432</span><span>PostgreSQL</span><span class="dim">—</span><span class="r">2d</span><span class="dim">local only</span></div>
+          <div class="row"><span>:6379</span><span>Redis</span><span class="dim">—</span><span class="r">2d</span><span class="dim">local only</span></div>
+          <p class="grp">apps &amp; system</p>
+          <div class="row sys"><span>:5000</span><span>AirPlay Receiver</span><span class="dim">—</span><span class="r">2d</span><span class="lamp">network</span></div>
+        </div>
+        <p class="caption">Grouped by what they are. Frameworks recognised, projects named after their git repo, anything reachable from the network gently lit.</p>
+      </section>
+
+      <section class="keys" id="keys">
+        <p class="label">keys</p>
+        <dl>
+          <div><dt><kbd>enter</kbd></dt><dd>open it in the browser</dd></div>
+          <div><dt><kbd>x</kbd></dt><dd>stop it, after asking</dd></div>
+          <div><dt><kbd>K</kbd></dt><dd>force-stop it</dd></div>
+          <div><dt><kbd>c</kbd></dt><dd>copy its URL</dd></div>
+          <div><dt><kbd>/</kbd></dt><dd>filter by port, name or project</dd></div>
+          <div><dt><kbd>q</kbd></dt><dd>back to work</dd></div>
+        </dl>
+      </section>
+
+      <section class="script">
+        <p class="label">or, without the view</p>
+<pre class="code"><span class="ps">$</span> ports 3000
+<span class="lit">●</span> :3000  Next.js  <span class="dim">pid 48211 · up 2h · local only</span>
+<span class="dim">  project</span> opencabinet
+<span class="dim">  stop it</span> <span class="lit">ports kill 3000</span>
+
+<span class="ps">$</span> ports kill 3000
+<span class="ok">✓</span> stopped Next.js (pid 48211) · :3000 is free
+
+<span class="ps">$</span> ports list --json   <span class="dim"># for scripts</span></pre>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>made by <a href="https://srlgpta.xyz" target="_blank" rel="noreferrer">saral</a> · MIT</span>
+      <span>siblings: <a href="https://cue.srlgpta.xyz">cue</a> · <a href="https://pixel.srlgpta.xyz">pixel</a></span>
+    </footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

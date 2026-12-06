@@ -1,0 +1,37 @@
+version: 2
+project_name: ports
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: ./cmd/ports
+    binary: ports
+    env: [CGO_ENABLED=0]
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.ShortCommit}}
+
+archives:
+  - name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [README.md, LICENSE]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude: ["^docs:", "^chore:", "^site:"]
+
+release:
+  footer: |
+    **Install:** `curl -fsSL https://ports.srlgpta.xyz/install.sh | sh` or `go install github.com/saral-gupta7/ports/cmd/ports@latest`
+    One binary, nothing else to install.
