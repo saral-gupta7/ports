@@ -1,4 +1,3 @@
-// Package cli wires ports' commands together.
 package cli
 
 import (
@@ -40,7 +39,6 @@ func parsePort(s string) (uint32, error) {
 	return uint32(n), nil
 }
 
-// NewRoot builds the command tree.
 func NewRoot(version string) *cobra.Command {
 	var asJSON, all bool
 	root := &cobra.Command{

@@ -1,87 +1,18 @@
-// Package scan finds listening TCP ports and the processes behind them.
 package scan
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
-	"syscall"
 	"time"
 
 	"github.com/shirou/gopsutil/v4/net"
 	"github.com/shirou/gopsutil/v4/process"
 )
 
-// Group says what kind of thing owns a port.
-type Group int
-
-const (
-	Project Group = iota // something you started in a project folder
-	Service              // databases, docker, local services
-	System               // apps and the OS
-)
-
-func (g Group) String() string {
-	return [...]string{"your projects", "services", "apps & system"}[g]
-}
-
-// Listener is one process listening on one TCP port.
-type Listener struct {
-	Port    uint32   `json:"port"`
-	Addrs   []string `json:"addresses"`
-	PID     int32    `json:"pid"`
-	Name    string   `json:"process"`
-	Kind    string   `json:"kind"`
-	Project string   `json:"project,omitempty"`
-	Cwd     string   `json:"cwd,omitempty"`
-	Cmdline string   `json:"command"`
-	User    string   `json:"user,omitempty"`
-	Started time.Time `json:"started"`
-	Group   Group    `json:"-"`
-	Public  bool     `json:"public"` // reachable from other machines (not loopback-only)
-}
-
-// Label is the friendliest name for the listener.
-func (l Listener) Label() string {
-	if l.Kind != "" {
-		return l.Kind
-	}
-	return l.Name
-}
-
-// URL is where a browser would find it.
-func (l Listener) URL() string { return fmt.Sprintf("http://localhost:%d", l.Port) }
-
-// Where says who can reach it: "local only" or "network".
-func (l Listener) Where() string {
-	if l.Public {
-		return "network"
-	}
-	return "local only"
-}
-
-// Age is a short uptime like "3m", "2h", "4d".
-func (l Listener) Age() string {
-	if l.Started.IsZero() {
-		return "—"
-	}
-	d := time.Since(l.Started)
-	switch {
-	case d < time.Minute:
-		return fmt.Sprintf("%ds", int(d.Seconds()))
-	case d < time.Hour:
-		return fmt.Sprintf("%dm", int(d.Minutes()))
-	case d < 48*time.Hour:
-		return fmt.Sprintf("%dh", int(d.Hours()))
-	}
-	return fmt.Sprintf("%dd", int(d.Hours()/24))
-}
-
-// Scan lists every listening TCP port, one entry per port and process.
 func Scan(ctx context.Context) ([]Listener, error) {
 	conns, err := net.ConnectionsWithContext(ctx, "tcp")
 	if err != nil {
@@ -92,7 +23,7 @@ func Scan(ctx context.Context) ([]Listener, error) {
 		pid  int32
 	}
 	byKey := map[key]*Listener{}
-	procs := map[int32]*Listener{} // process details, looked up once per pid
+	procs := map[int32]*Listener{}
 	home, _ := os.UserHomeDir()
 	for _, c := range conns {
 		if c.Status != "LISTEN" || c.Laddr.Port == 0 {
@@ -191,7 +122,6 @@ func contains(xs []string, x string) bool {
 	return false
 }
 
-// Find returns the listeners on a port.
 func Find(ctx context.Context, port uint32) ([]Listener, error) {
 	all, err := Scan(ctx)
 	if err != nil {
@@ -204,33 +134,4 @@ func Find(ctx context.Context, port uint32) ([]Listener, error) {
 		}
 	}
 	return out, nil
-}
-
-// Stop asks a process to exit (SIGTERM), or forces it (SIGKILL).
-func Stop(ctx context.Context, pid int32, force bool) error {
-	p, err := process.NewProcessWithContext(ctx, pid)
-	if err != nil {
-		return fmt.Errorf("process %d is already gone", pid)
-	}
-	if force {
-		err = p.KillWithContext(ctx)
-	} else {
-		err = p.TerminateWithContext(ctx)
-	}
-	if errors.Is(err, syscall.EPERM) || (err != nil && strings.Contains(err.Error(), "permitted")) {
-		return fmt.Errorf("not allowed to stop pid %d (owned by another user; try sudo)", pid)
-	}
-	return err
-}
-
-// WaitGone waits up to d for a process to exit.
-func WaitGone(ctx context.Context, pid int32, d time.Duration) bool {
-	deadline := time.Now().Add(d)
-	for time.Now().Before(deadline) {
-		if ok, _ := process.PidExistsWithContext(ctx, pid); !ok {
-			return true
-		}
-		time.Sleep(80 * time.Millisecond)
-	}
-	return false
 }

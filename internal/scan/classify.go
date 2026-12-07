@@ -13,7 +13,6 @@ type rule struct {
 
 // rules are checked in order; the first match wins.
 var rules = []rule{
-	// frameworks and dev servers
 	{[]string{"next-server"}, "Next.js", Project},
 	{[]string{"next dev"}, "Next.js", Project},
 	{[]string{"next start"}, "Next.js", Project},
@@ -40,7 +39,6 @@ var rules = []rule{
 	{[]string{"hugo"}, "Hugo", Project},
 	{[]string{"jekyll"}, "Jekyll", Project},
 	{[]string{"go-build"}, "go run", Project},
-	// databases and services
 	{[]string{"postgres"}, "PostgreSQL", Service},
 	{[]string{"mysqld"}, "MySQL", Service},
 	{[]string{"mariadbd"}, "MariaDB", Service},
@@ -60,7 +58,6 @@ var rules = []rule{
 	{[]string{"nginx"}, "nginx", Service},
 	{[]string{"caddy"}, "Caddy", Service},
 	{[]string{"tailscale"}, "Tailscale", Service},
-	// macOS regulars people wonder about
 	{[]string{"controlce"}, "AirPlay Receiver", System},
 	{[]string{"rapportd"}, "Handoff (rapportd)", System},
 	{[]string{"sharingd"}, "AirDrop (sharingd)", System},
@@ -95,7 +92,6 @@ func classify(name, cmdline, exe string) (string, Group) {
 	if k, ok := runtimes[strings.ToLower(name)]; ok {
 		return k, Project
 	}
-	// apps from /Applications or the OS
 	if strings.Contains(exe, ".app/") || strings.HasPrefix(exe, "/System/") || strings.HasPrefix(exe, "/usr/libexec/") || strings.HasPrefix(exe, "/usr/sbin/") {
 		return "", System
 	}

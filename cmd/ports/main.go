@@ -1,4 +1,4 @@
-// Command ports is shows what is listening on your ports.
+// Command ports shows what is listening on your ports.
 package main
 
 import (

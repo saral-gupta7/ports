@@ -1,6 +1,4 @@
 #!/bin/sh
-# ports installer: downloads the latest release binary for this machine.
-#   curl -fsSL https://ports.srlgpta.xyz/install.sh | sh
 # Options (env): PORTS_VERSION=v0.1.0  PORTS_INSTALL_DIR=/usr/local/bin
 set -eu
 

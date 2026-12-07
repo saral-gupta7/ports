@@ -1,12 +1,10 @@
-// ports site: all 65,535 ports as a field of dots; the listening ones lit, a crosshair visiting each.
 (() => {
   const $ = (s) => document.querySelector(s);
-  if (location.search.includes("still")) document.documentElement.classList.add("still"); // for screenshots
+  if (location.search.includes("still")) document.documentElement.classList.add("still");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("still");
   const N = 256, R = 128; // 256 × 128 cells, two ports per dot: all 65,536
   const colOf = (p) => (p >> 1) & 255, rowOf = (p) => p >> 9;
 
-  // a believable evening on a developer's laptop
   const LIVE = [
     { port: 3000, kind: "Next.js", rest: "opencabinet · pid 48211 · up 2h · local only", g: "proj" },
     { port: 4321, kind: "Astro", rest: "revamp · pid 52010 · up 6m · local only", g: "proj" },
@@ -26,15 +24,14 @@
   const still = document.createElement("canvas"), sctx = still.getContext("2d");
   let size = 0, t0 = performance.now();
 
-  // the quiet field, drawn once per size: one dot per port, bands in slightly different tones
   const paintField = (W, dpr) => {
     still.width = W; still.height = W / 2;
     const cell = W / N, dot = Math.max(1, cell * 0.46);
     sctx.clearRect(0, 0, W, W);
     for (let r = 0; r < R; r++) {
       let a = 0.14;
-      if (r < 2) a = 0.32; // well-known
-      else if (r >= 96) a = 0.07; // ephemeral
+      if (r < 2) a = 0.32;
+      else if (r >= 96) a = 0.07;
       sctx.fillStyle = `rgba(20, 21, 23, ${a})`;
       const y = r * cell + (cell - dot) / 2;
       for (let c = 0; c < N; c++) sctx.fillRect(c * cell + (cell - dot) / 2, y, dot, dot);
@@ -56,7 +53,6 @@
     const W = canvas.width, cell = W / N;
     ctx.clearRect(0, 0, W, W / 2);
     ctx.drawImage(still, 0, 0);
-    // the lit ports, with a slow breathing halo
     const tt = ((now || performance.now()) - t0) / 1000;
     LIVE.forEach((p, i) => {
       const x = colOf(p.port) * cell + cell / 2, y = rowOf(p.port) * cell + cell / 2;
@@ -76,7 +72,6 @@
   requestAnimationFrame(draw);
   addEventListener("resize", () => { size = 0; if (reduce) draw(); move(current, true); });
 
-  // ---- crosshair + readout ------------------------------------------------------
   const hx = $("#hx"), hy = $("#hy"), tag = $("#tag"), readout = $("#readout");
   let current = 0, touched = false;
   const move = (i, instant) => {
@@ -105,7 +100,6 @@
   move(0, true);
   select(0);
 
-  // hovering snaps to the nearest lit port
   field.addEventListener("pointermove", (e) => {
     touched = true;
     const r = field.getBoundingClientRect(), cell = r.width / N;
@@ -129,7 +123,6 @@
     }, 2400);
   }
 
-  // ---- install ------------------------------------------------------------------
   const copy = $("#copy");
   document.querySelectorAll(".ways button").forEach((b) => {
     b.addEventListener("click", () => {
@@ -138,13 +131,12 @@
     });
   });
   copy.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("#cmd").textContent); } catch (_) { /* ignore */ }
+    try { await navigator.clipboard.writeText($("#cmd").textContent); } catch {}
     copy.textContent = "copied";
     copy.classList.add("done");
     setTimeout(() => { copy.textContent = "copy"; copy.classList.remove("done"); }, 1600);
   });
 
-  // ---- reveal -------------------------------------------------------------------
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.12 });
