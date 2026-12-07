@@ -1,0 +1,58 @@
+# ports
+
+> ports is an open-source terminal app that shows every listening port on your machine, live: which project, framework and process own it, how long it has been up, and whether it is reachable from the network. Open it in the browser or stop it with one key. A single Go binary with no dependencies, for macOS, Linux and Windows.
+
+- Website: https://ports.srlgpta.xyz/
+- Source: https://github.com/saral-gupta7/ports
+- Releases: https://github.com/saral-gupta7/ports/releases/latest
+- License: MIT
+- Author: Saral Gupta (https://srlgpta.xyz)
+
+## Install
+
+Requires nothing; it is a single binary.
+
+```sh
+curl -fsSL https://ports.srlgpta.xyz/install.sh | sh                          # macOS / Linux
+go install github.com/saral-gupta7/ports/cmd/ports@latest      # Go 1.26+
+```
+
+Prebuilt binaries for macOS, Linux and Windows (amd64, arm64): https://github.com/saral-gupta7/ports/releases/latest
+
+## What it does
+
+- live list refreshed every 2 seconds, grouped into your projects, services, and apps & system
+- recognises Next.js, Vite, Astro, Nuxt, SvelteKit, Remix, Django, FastAPI, Flask, Rails, go run, Node, Bun, Deno
+- recognises PostgreSQL, MySQL, Redis, MongoDB, Docker, OrbStack, Ollama, nginx, Caddy
+- names dev servers after their git repo
+- explains macOS AirPlay Receiver on ports 5000 and 7000
+- enter opens http://localhost:<port>; x stops (SIGTERM), K force-stops (SIGKILL)
+
+## Usage
+
+```sh
+ports                 # live view
+ports 3000            # what's on port 3000?
+ports kill 3000       # stop it; --force for SIGKILL
+ports open 5173
+ports list --json
+```
+
+Run `ports --help` or `ports <command> --help` for every flag.
+
+## FAQ
+
+### How do I find what is using port 3000?
+Run ports 3000. It prints the process, project and framework on that port, or says the port is free. No lsof needed.
+
+### How do I kill the process on a port?
+Run ports kill 3000 (add --force for SIGKILL), or open ports and press x on the row.
+
+### Why is port 5000 in use on my Mac?
+On macOS, AirPlay Receiver (ControlCenter) listens on ports 5000 and 7000. ports labels it; you can turn it off in System Settings > General > AirDrop & Handoff.
+
+## Related tools by the same author
+
+- cue: https://cue.srlgpta.xyz/
+- pixel: https://pixel.srlgpta.xyz/
+- vidlet: https://vidlet.srlgpta.xyz/
