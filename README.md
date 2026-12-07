@@ -74,3 +74,5 @@ ports list --json       # for scripts
 ## License
 
 MIT
+
+The social card photo is by [Raúl Mermans García](https://unsplash.com/photos/harbor-cranes-silhouetted-against-a-soft-twilight-sky-ruwszmhBnHU) on Unsplash.
